@@ -38,12 +38,12 @@
         this._salario = salario;
     }
 
-    atualizar(nome, idade, cargo, salario) {
+    atualizar = (nome, idade, cargo, salario) => {
         this.nome = nome;
         this.idade = idade;
         this.cargo = cargo;
         this.salario = salario;
-    }
+    };
 
     toString() {
         return `Nome: ${this.nome} | Idade: ${this.idade} | Cargo: ${this.cargo} | Salário: ${this.salario.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}`;
@@ -59,6 +59,9 @@ class FuncionarioController {
     }
 
     init() {
+        // Tradicional: function (evento) { controller.salvar(evento); }
+        // Equivalente com arrow function: (evento) => controller.salvar(evento)
+        // Aqui, a arrow function preserva o this do controlador.
         this.formulario.addEventListener("submit", (evento) => this.salvar(evento));
         document.getElementById("btnCancelarEdicao").onclick = () => this.cancelarEdicao();
         for (const campo of ["nome", "cargo"]) {
@@ -69,7 +72,7 @@ class FuncionarioController {
         this.buscarFuncionarios();
     }
 
-    salvar(evento) {
+    salvar = (evento) => {
         evento.preventDefault();
 
         for (const campo of ["nome", "cargo"]) {
@@ -89,16 +92,18 @@ class FuncionarioController {
             this.funcionarios.push(funcionario);
             console.log("Funcionário cadastrado:", funcionario.toString());
         } else {
-            const funcionario = this.funcionarios[this.indiceEdicao];
+            const funcionario = this.buscarFuncionario(this.indiceEdicao);
             funcionario.atualizar(nome, idade, cargo, salario);
             console.log("Funcionário atualizado:", funcionario.toString());
         }
         this.buscarFuncionarios();
         this.cancelarEdicao();
         document.getElementById("nome").focus();
-    }
+    };
 
-    buscarFuncionarios() {
+    buscarFuncionario = (indice) => this.funcionarios.find((funcionario, posicao) => posicao === indice);
+
+    buscarFuncionarios = () => {
         const lista = document.getElementById("listaFuncionarios");
         const status = document.getElementById("statusConsulta");
         lista.replaceChildren();
@@ -139,10 +144,10 @@ class FuncionarioController {
         status.textContent = this.funcionarios.length === 0
             ? "Nenhum funcionário cadastrado nesta página."
             : `${this.funcionarios.length} funcionário(s) cadastrado(s).`;
-    }
+    };
 
-    editar(indice) {
-        const funcionario = this.funcionarios[indice];
+    editar = (indice) => {
+        const funcionario = this.buscarFuncionario(indice);
         this.indiceEdicao = indice;
         for (const campo of ["nome", "idade", "cargo", "salario"]) {
             const entrada = document.getElementById(campo);
@@ -152,19 +157,19 @@ class FuncionarioController {
         document.getElementById("btnCadastrar").textContent = "Salvar alterações";
         document.getElementById("btnCancelarEdicao").hidden = false;
         document.getElementById("nome").focus();
-    }
+    };
 
-    excluir(indice) {
-        this.funcionarios.splice(indice, 1);
+    excluir = (indice) => {
+        this.funcionarios = this.funcionarios.filter((funcionario, posicao) => posicao !== indice);
         if (this.indiceEdicao === indice) {
             this.cancelarEdicao();
         } else if (this.indiceEdicao !== null && indice < this.indiceEdicao) {
             this.indiceEdicao--;
         }
         this.buscarFuncionarios();
-    }
+    };
 
-    cancelarEdicao() {
+    cancelarEdicao = () => {
         this.indiceEdicao = null;
         this.formulario.reset();
         for (const campo of ["nome", "cargo"]) {
@@ -172,7 +177,7 @@ class FuncionarioController {
         }
         document.getElementById("btnCadastrar").textContent = "Cadastrar";
         document.getElementById("btnCancelarEdicao").hidden = true;
-    }
+    };
 }
 
 new FuncionarioController();
