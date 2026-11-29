@@ -54,6 +54,7 @@
                                 <input type="number" class="form-control" id="salario" name="salario" min="0" step="0.01" placeholder="Ex.: 3500" required>
                             </div>
                             <button type="submit" id="btnCadastrar" class="btn btn-primary w-100">Cadastrar</button>
+                            <button type="button" id="btnCancelarEdicao" class="btn btn-outline-secondary w-100 mt-2" hidden>Cancelar edição</button>
                         </form>
                     </div>
                 </div>
@@ -71,6 +72,7 @@
                             <th scope="col">Idade</th>
                             <th scope="col">Cargo</th>
                             <th scope="col">Salário</th>
+                            <th scope="col">Ações</th>
                         </tr>
                     </thead>
                     <tbody id="listaFuncionarios"></tbody>
