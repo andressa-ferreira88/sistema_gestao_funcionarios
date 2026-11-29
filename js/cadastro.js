@@ -144,6 +144,36 @@ class FuncionarioController {
         status.textContent = this.funcionarios.length === 0
             ? "Nenhum funcionário cadastrado nesta página."
             : `${this.funcionarios.length} funcionário(s) cadastrado(s).`;
+        this.atualizarRelatorios();
+    };
+
+    atualizarRelatorios = () => {
+        const salariosAltos = this.funcionarios
+            .filter((funcionario) => funcionario.salario > 5000)
+            .map((funcionario) => `${funcionario.nome} — ${funcionario.salario.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}`);
+        this.preencherLista("salariosAcima5000", salariosAltos);
+
+        const somaSalarios = this.funcionarios.reduce((soma, funcionario) => soma + funcionario.salario, 0);
+        document.getElementById("mediaSalarial").textContent = this.funcionarios.length === 0
+            ? "Nenhum funcionário para calcular a média."
+            : (somaSalarios / this.funcionarios.length).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+        const cargos = [...new Set(this.funcionarios.map((funcionario) => funcionario.cargo))];
+        this.preencherLista("cargosUnicos", cargos);
+
+        const nomes = this.funcionarios.map((funcionario) => funcionario.nome.toLocaleUpperCase("pt-BR"));
+        this.preencherLista("nomesMaiusculos", nomes);
+    };
+
+    preencherLista = (id, itens) => {
+        const lista = document.getElementById(id);
+        lista.replaceChildren();
+        const textos = itens.length === 0 ? ["Nenhum funcionário para exibir."] : itens;
+        textos.forEach((texto) => {
+            const item = document.createElement("li");
+            item.textContent = texto;
+            lista.appendChild(item);
+        });
     };
 
     editar = (indice) => {

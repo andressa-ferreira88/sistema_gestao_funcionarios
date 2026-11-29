@@ -12,7 +12,7 @@
     <nav class="navbar bg-dark navbar-expand-lg border-bottom border-body" data-bs-theme="dark">
         <div class="container-fluid">
             <a href="./index.html" class="navbar-brand">
-                <img src="./img/school.svg" alt="Logo" class="d-inline-block align-text-top">
+                <img src="./img/work.svg" alt="Logo" class="d-inline-block align-text-top">
                 Gestão de Funcionários
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
@@ -77,6 +77,27 @@
                     </thead>
                     <tbody id="listaFuncionarios"></tbody>
                 </table>
+            </div>
+        </div>
+        <div class="mt-5" id="relatoriosFuncionarios" aria-labelledby="tituloRelatorios">
+            <h2 id="tituloRelatorios">Relatórios de funcionários</h2>
+            <div class="row g-4">
+                <div class="col-12 col-md-6">
+                    <h4>Funcionários com salário maior que R$ 5.000,00</h4>
+                    <ul id="salariosAcima5000"></ul>
+                </div>
+                <div class="col-12 col-md-6">
+                    <h4>Média salarial</h4>
+                    <p id="mediaSalarial" role="status" aria-live="polite"></p>
+                </div>
+                <div class="col-12 col-md-6">
+                    <h4>Cargos únicos</h4>
+                    <ul id="cargosUnicos"></ul>
+                </div>
+                <div class="col-12 col-md-6">
+                    <h4>Nomes em maiúsculo</h4>
+                    <ul id="nomesMaiusculos"></ul>
+                </div>
             </div>
         </div>
     </div>
